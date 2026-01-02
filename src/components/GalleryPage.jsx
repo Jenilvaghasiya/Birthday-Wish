@@ -3,12 +3,12 @@ import { Heart, Camera } from 'lucide-react'
 
 const GalleryPage = () => {
   const photos = [
-    { placeholder: true, title: 'Our Beautiful Memories' },
-    { placeholder: true, title: 'Moments Together' },
-    { placeholder: true, title: 'Your Radiant Smile' },
-    { placeholder: true, title: 'Adventures We Share' },
-    { placeholder: true, title: 'Love in Every Frame' },
-    { placeholder: true, title: 'Forever Moments' }
+    { image: "/images/6.jpeg", title: 'Our Beautiful Memories' },
+    { image: "/images/7.jpeg", title: 'Moments Together' },
+    { image: "/images/8.jpeg", title: 'Your Radiant Smile' },
+    { image: "/images/9.jpeg", title: 'Adventures We Share' },
+    { image: "/images/10.jpeg", title: 'Love in Every Frame' },
+    { image: "/images/2.jpeg", title: 'Forever Moments' }
   ]
 
   return (
@@ -55,7 +55,7 @@ const GalleryPage = () => {
           className="glass rounded-3xl p-6 md:p-12 border border-white/15"
         >
           {/* Gallery Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-6 md:gap-8 mb-12">
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4 md:gap-6 lg:gap-8 mb-12">
             {photos.map((photo, index) => (
               <motion.div
                 key={index}
@@ -70,37 +70,38 @@ const GalleryPage = () => {
                   scale: 1.02,
                   boxShadow: "0 0 40px rgba(255, 182, 193, 0.3)"
                 }}
-                className="group relative aspect-square rounded-2xl overflow-hidden cursor-pointer"
+                className="group relative aspect-square rounded-xl sm:rounded-2xl overflow-hidden cursor-pointer"
               >
-                {/* Photo Placeholder */}
-                {photo.placeholder ? (
-                  <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-pink-900/30 to-gray-900 flex items-center justify-center">
-                    <div className="text-center">
-                      <Camera className="w-8 h-8 text-pink-300 mx-auto mb-3 animate-romantic-float" />
-                      <span className="text-pink-200 text-sm font-light">Add Photos</span>
-                    </div>
-                  </div>
-                ) : (
+                {/* Photo Display */}
+                {photo.image ? (
                   <motion.img
                     src={photo.image}
                     alt={photo.title}
                     className="absolute inset-0 w-full h-full object-cover"
+                    style={{ objectPosition: 'center' }}
                     whileHover={{ scale: 1.05 }}
                     transition={{ duration: 0.8, ease: "easeOut" }}
                   />
+                ) : (
+                  <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-pink-900/30 to-gray-900 flex items-center justify-center">
+                    <div className="text-center">
+                      <Camera className="w-6 h-6 sm:w-8 sm:h-8 text-pink-300 mx-auto mb-2 sm:mb-3 animate-romantic-float" />
+                      <span className="text-pink-200 text-xs sm:text-sm font-light">Add Photos</span>
+                    </div>
+                  </div>
                 )}
                 
                 {/* Soft overlay gradient */}
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-40 group-hover:opacity-60 transition-opacity duration-700" />
                 
                 {/* Gentle border */}
-                <div className="absolute inset-0 border-2 border-pink-200/20 group-hover:border-pink-300/40 rounded-2xl transition-colors duration-700" />
+                <div className="absolute inset-0 border-2 border-pink-200/20 group-hover:border-pink-300/40 rounded-xl sm:rounded-2xl transition-colors duration-700" />
                 
                 {/* Hover overlay with title */}
-                <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-700 flex items-end justify-center p-6">
+                <div className="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition-opacity duration-700 flex items-end justify-center p-3 sm:p-4 md:p-6">
                   <div className="text-center">
-                    <Heart className="w-5 h-5 text-pink-300 mx-auto mb-2 animate-pulse" />
-                    <span className="text-white text-sm font-light">{photo.title}</span>
+                    <Heart className="w-4 h-4 sm:w-5 sm:h-5 text-pink-300 mx-auto mb-1 sm:mb-2 animate-pulse" />
+                    <span className="text-white text-xs sm:text-sm font-light">{photo.title}</span>
                   </div>
                 </div>
               </motion.div>

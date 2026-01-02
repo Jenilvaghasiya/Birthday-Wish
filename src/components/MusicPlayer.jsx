@@ -108,11 +108,11 @@ const MusicPlayer = () => {
         preload="auto"
       >
         <source
-          src="/Tum Ho Toh Saiyaara 320 Kbps.mp3"
+          src="/Gehra Hua Dhurandhar 320 Kbps.mp3"
           type="audio/mpeg"
         />
         <source
-          src="/song/Tum Ho Toh Saiyaara 320 Kbps.mp3"
+          src="/song/Gehra Hua Dhurandhar 320 Kbps.mp3"
           type="audio/mpeg"
         />
       </audio>

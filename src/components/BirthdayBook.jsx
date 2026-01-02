@@ -10,27 +10,27 @@ const BirthdayBook = () => {
   // Romantic pages with love messages
   const pages = [
     {
-      placeholder: true,
+      image: "/images/12.jpeg",
       wish: "Happy Birthday My Beautiful Priyanka! 💕 You are the light of my life, the beat of my heart, and the love of my soul. Every day with you is a blessing.",
       pageNumber: 1
     },
     {
-      placeholder: true,
+      image: "/images/1.jpeg",
       wish: "My Priyanka, you make every moment magical just by being you. Your smile, your laugh, your gentle touch - everything about you fills my heart with joy. 💖",
       pageNumber: 2
     },
     {
-      placeholder: true,
+      image: "/images/3.jpeg",
       wish: "To my soulmate Priyanka, my best friend, my everything - may this birthday bring you all the happiness you bring to my life every single day. You deserve the world. ✨",
       pageNumber: 3
     },
     {
-      placeholder: true,
+      image: "/images/15.jpeg",
       wish: "My Love Priyanka, watching you grow more beautiful with each passing year fills me with wonder. You are my greatest adventure and my safest home. 🌹",
       pageNumber: 4
     },
     {
-      placeholder: true,
+      image: "/images/14.jpeg",
       wish: "Happy Birthday to the woman who stole my heart and made it her home. Priyanka, I love you more than words can express, more than time can measure. Forever yours. 💝",
       pageNumber: 5
     }
@@ -147,32 +147,33 @@ const BirthdayBook = () => {
 
       {/* Open Book */}
       <div className="relative w-full max-w-6xl">
-        <div className="book-container relative w-full h-[500px] md:h-[600px] lg:h-[700px] perspective-1000">
+        <div className="book-container relative w-full h-[400px] sm:h-[500px] md:h-[600px] lg:h-[700px] perspective-1000">
           {/* Book base */}
           <div className="absolute inset-0 bg-gradient-to-b from-pink-50 to-pink-100 rounded-lg shadow-2xl transform-gpu">
             
             {/* Left page - Image */}
             <div className="absolute left-0 top-0 w-1/2 h-full bg-white rounded-l-lg shadow-inner overflow-hidden">
-              <div className="p-2 md:p-4 h-full flex flex-col">
+              <div className="p-1 sm:p-2 md:p-4 h-full flex flex-col">
                 <div className="flex-1 flex items-center justify-center">
-                  {pages[currentPage].placeholder ? (
-                    <div className="w-full h-full bg-gradient-to-br from-pink-100 to-pink-200 rounded-lg flex items-center justify-center border border-pink-200/50">
-                      <div className="text-center">
-                        <div className="w-16 h-16 bg-pink-200 rounded-full flex items-center justify-center mx-auto mb-4">
-                          <Heart className="w-8 h-8 text-pink-500" fill="currentColor" />
-                        </div>
-                        <span className="text-pink-600 text-sm font-light">Our Beautiful Memories</span>
-                      </div>
-                    </div>
-                  ) : (
+                  {pages[currentPage].image ? (
                     <img
                       src={pages[currentPage].image}
                       alt={`Memory ${currentPage + 1}`}
                       className="w-full h-full object-cover rounded-lg shadow-md"
+                      style={{ objectPosition: 'center' }}
                     />
+                  ) : (
+                    <div className="w-full h-full bg-gradient-to-br from-pink-100 to-pink-200 rounded-lg flex items-center justify-center border border-pink-200/50">
+                      <div className="text-center">
+                        <div className="w-12 h-12 sm:w-16 sm:h-16 bg-pink-200 rounded-full flex items-center justify-center mx-auto mb-2 sm:mb-4">
+                          <Heart className="w-6 h-6 sm:w-8 sm:h-8 text-pink-500" fill="currentColor" />
+                        </div>
+                        <span className="text-pink-600 text-xs sm:text-sm font-light">Our Beautiful Memories</span>
+                      </div>
+                    </div>
                   )}
                 </div>
-                <div className="text-center text-pink-400 text-xs md:text-sm font-serif mt-2">
+                <div className="text-center text-pink-400 text-xs md:text-sm font-serif mt-1 sm:mt-2">
                   {pages[currentPage].pageNumber}
                 </div>
               </div>
@@ -180,25 +181,25 @@ const BirthdayBook = () => {
 
             {/* Right page - Love Message */}
             <div className="absolute right-0 top-0 w-1/2 h-full bg-white rounded-r-lg shadow-inner overflow-hidden">
-              <div className="p-3 md:p-6 h-full flex flex-col">
+              <div className="p-2 sm:p-3 md:p-6 h-full flex flex-col">
                 <div className="flex-1 flex flex-col justify-center">
-                  <div className="text-center mb-3 md:mb-4">
-                    <div className="inline-flex items-center gap-1 md:gap-2 bg-gradient-to-r from-pink-500 to-red-400 text-white px-2 md:px-3 py-1 rounded-full text-xs mb-3 md:mb-4">
+                  <div className="text-center mb-2 sm:mb-3 md:mb-4">
+                    <div className="inline-flex items-center gap-1 md:gap-2 bg-gradient-to-r from-pink-500 to-red-400 text-white px-2 md:px-3 py-1 rounded-full text-xs mb-2 sm:mb-3 md:mb-4">
                       <Heart className="w-2 h-2 md:w-3 md:h-3" fill="currentColor" />
                       <span className="text-xs">Love Note {currentPage + 1}</span>
                     </div>
                   </div>
 
-                  <div className="text-center space-y-3 md:space-y-4">
-                    <h3 className="text-sm md:text-lg font-playfair text-pink-800 mb-2 md:mb-3">
+                  <div className="text-center space-y-2 sm:space-y-3 md:space-y-4">
+                    <h3 className="text-xs sm:text-sm md:text-lg font-playfair text-pink-800 mb-2 md:mb-3">
                       From My Heart to Yours
                     </h3>
                     
-                    <p className="text-xs md:text-sm text-gray-700 leading-relaxed px-1 md:px-2 font-light">
+                    <p className="text-xs sm:text-xs md:text-sm text-gray-700 leading-relaxed px-1 md:px-2 font-light">
                       {pages[currentPage].wish}
                     </p>
 
-                    <div className="flex justify-center gap-1 md:gap-2 mt-4 md:mt-6">
+                    <div className="flex justify-center gap-1 md:gap-2 mt-3 sm:mt-4 md:mt-6">
                       <Sparkles className="w-3 h-3 md:w-4 md:h-4 text-pink-400 animate-pulse" />
                       <Heart className="w-3 h-3 md:w-4 md:h-4 text-red-500 animate-pulse" fill="currentColor" />
                       <Sparkles className="w-3 h-3 md:w-4 md:h-4 text-pink-400 animate-pulse" />
