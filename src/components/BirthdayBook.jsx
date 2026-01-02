@@ -25,7 +25,7 @@ const BirthdayBook = () => {
       pageNumber: 3
     },
     {
-      image: "/images/15.jpeg",
+      image: "/images/9.jpeg",
       wish: "My Love Priyanka, watching you grow more beautiful with each passing year fills me with wonder. You are my greatest adventure and my safest home. 🌹",
       pageNumber: 4
     },
